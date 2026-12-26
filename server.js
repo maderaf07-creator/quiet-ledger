@@ -1,5 +1,6 @@
 ﻿const express = require('express');
 const cors = require('cors');
+const path = require('path');
 require('dotenv').config();
 const pool = require('./db');
 
@@ -98,8 +99,13 @@ app.delete('/api/transactions/:id', async (req, res) => {
   }
 });
 
-// Serve Financial.html and static assets from this folder
+// Serve static assets and Financial.html on root route (before app.listen)
+app.use(express.static(path.join(__dirname, 'public')));
 app.use(express.static(__dirname));
+
+app.get('/', (req, res) => {
+  res.sendFile(path.join(__dirname, 'Financial.html'));
+});
 
 const port = process.env.PORT || 5000;
 app.listen(port, () => {
